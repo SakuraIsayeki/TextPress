@@ -7,6 +7,12 @@ using BenchmarkDotNet.Running;
 using Perfolizer.Horology;
 using TextPress.Benchmarks;
 
+if (args.Contains("--check") && args.Length != 1)
+{
+	Console.Error.WriteLine("Run --check by itself to compare all inputs. Use --filter with benchmarks or --list.");
+	return 1;
+}
+
 if (args is ["--check"])
 {
 	foreach (var input in Enum.GetValues<StringTemplateBenchmarks.Scenario>())
@@ -27,7 +33,7 @@ if (args is ["--check"])
 }
 
 if (args is ["--help"])
-	Console.WriteLine("  --check    Compare all three renderers on every input without timing them.\n");
+	Console.WriteLine("  --check    Run by itself to compare all three renderers on every input without timing them.\n");
 
 var job = Job.Default
 	.WithRuntime(CoreRuntime.Core10_0)

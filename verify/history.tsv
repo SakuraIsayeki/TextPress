@@ -16,3 +16,5 @@ ts	id	event	commit	hash	note	result
 2026-12-30T13:42:50Z	span-invariant	run	e01321e	62a6fa804f7538ae	exit 0, 4.6 s	holds
 2026-12-30T13:42:55Z	span-liveness	run	e01321e	62a6fa804f7538ae	exit 0, 3 s	holds
 2026-12-30T13:42:58Z	span-system	run	e01321e	2223bb94cbee3766	exit 0, 4.6 s	holds
+2026-12-30T13:50:10Z	span-system	run	48cfc5c	d798217dc159df5b	exit 0, 5.1 s	holds
+2026-12-30T13:50:15Z	span-system	sync	48cfc5c	d798217dc159df5b	Program.cs explains mixed --check arguments and returns 1. The standalone comparison and timing setup are unchanged. Rechecked a seeded incorrect control and all 12 normal inputs.	holds

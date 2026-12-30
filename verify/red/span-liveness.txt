@@ -1,0 +1,5 @@
+FAIL seeded defect: stop at the first malformed token
+Failed TextPress.Tests.SpanTemplateTests.LivenessFindsValidTokensAfterMalformedInput [8 ms]
+Assert.Equal() Failure: Strings differ
+Expected: ···"{}{}{}{}{}{}{}{}{}{}OK{{{{{{{{{{{{{{{{{{{"···
+Actual:   ···"{}{}{}{}{}{}{}{}{}{}{a}{{{{{{{{{{{{{{{{{{"···

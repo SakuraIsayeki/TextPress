@@ -63,8 +63,10 @@ public class StringTemplateBenchmarks
 		_scanner = new(options);
 
 		string expected = Original();
-		if (SingleLookup() != expected || Span() != expected)
-			throw new InvalidOperationException($"Output mismatch for {Input}.");
+		if (SingleLookup() != expected)
+			throw new InvalidOperationException($"Output mismatch for {Input} in the single-lookup regex control.");
+		if (Span() != expected)
+			throw new InvalidOperationException($"Output mismatch for {Input} in the span matcher.");
 	}
 
 	[Benchmark(Baseline = true)] public string Original() => _original.Fill(_model, _values);

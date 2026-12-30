@@ -1,0 +1,5 @@
+FAIL seeded defect: skip the first character after a match
+Failed TextPress.Tests.SpanTemplateTests.TransitionsConsumeMatchesOnceAndInOrder [5 ms]
+Assert.Equal() Failure: Strings differ
+Expected: "ABA{missing}B!"
+Actual:   "Ab}Amissing}b}!"

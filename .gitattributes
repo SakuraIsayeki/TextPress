@@ -1,0 +1,8 @@
+# Keep the byte hashes used by the experiment's verification ledger reproducible.
+TextPress.Benchmarks/Program.cs text eol=lf
+TextPress.Benchmarks/SpanTemplate.cs text eol=lf
+TextPress.Benchmarks/StringTemplateBenchmarks.cs text eol=lf
+TextPress.Tests/SpanTemplateTests.cs text eol=lf
+
+# A waiver has empty trailing fields in the generated TSV.
+verify/ledger.tsv whitespace=-blank-at-eol

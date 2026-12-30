@@ -1,0 +1,5 @@
+FAIL seeded defect: copy unchanged input instead of reusing it
+Failed TextPress.Tests.SpanTemplateTests.StateIsLocalToEachFill [4 ms]
+Assert.Same() Failure: Values are not the same instance
+Expected: "{a} {a}"
+Actual:   "{a} {a}"

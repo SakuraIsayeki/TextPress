@@ -1,0 +1,2 @@
+FAIL seeded defect: return empty output from the regex control
+Output mismatch for Single in the single-lookup regex control.

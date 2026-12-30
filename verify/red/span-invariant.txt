@@ -1,0 +1,5 @@
+FAIL seeded defect: expand a nested value
+Failed TextPress.Tests.SpanTemplateTests.InvariantsRespectComparersAndLeaveInsertedValuesLiteral [5 ms]
+Assert.Equal() Failure: Strings differ
+Expected: "{B} $1line expanded"
+Actual:   "expanded $1line expanded"

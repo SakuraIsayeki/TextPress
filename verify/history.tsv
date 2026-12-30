@@ -1,0 +1,18 @@
+ts	id	event	commit	hash	note	result
+2026-12-30T13:37:09Z	waived-gitattributes	waive	e01321e		Line endings, packaging and linked source declarations are project metadata without runtime transitions.	waived
+2026-12-30T13:37:09Z	waived-textpress-benchmarks-textpress-benchmarks-csproj	waive	e01321e		Line endings, packaging and linked source declarations are project metadata without runtime transitions.	waived
+2026-12-30T13:37:09Z	waived-textpress-tests-textpress-tests-csproj	waive	e01321e		Line endings, packaging and linked source declarations are project metadata without runtime transitions.	waived
+2026-12-30T13:42:34Z	span-state	add	e01321e	62a6fa804f7538ae	Every call observes the current dictionary and returns the original string if nothing resolves.	unchecked
+2026-12-30T13:42:35Z	span-transition	add	e01321e	62a6fa804f7538ae	Adjacent tokens are consumed once in source order.	unchecked
+2026-12-30T13:42:36Z	span-precondition	add	e01321e	62a6fa804f7538ae	Reject invalid delimiters, escaping and unsupported regex options.	unchecked
+2026-12-30T13:42:37Z	span-postcondition	add	e01321e	62a6fa804f7538ae	Escaped tokens, partial closers and overlapping openers agree with TextPress.	unchecked
+2026-12-30T13:42:37Z	span-invariant	add	e01321e	62a6fa804f7538ae	Respect the dictionary comparer and insert replacements literally.	unchecked
+2026-12-30T13:42:38Z	span-liveness	add	e01321e	62a6fa804f7538ae	On bounded malformed input, resume scanning and reach later valid tokens.	unchecked
+2026-12-30T13:42:39Z	span-system	add	e01321e	2223bb94cbee3766	All benchmark renderers must agree with the library before timing.	unchecked
+2026-12-30T13:42:39Z	span-state	run	e01321e	62a6fa804f7538ae	exit 0, 2.5 s	holds
+2026-12-30T13:42:42Z	span-transition	run	e01321e	62a6fa804f7538ae	exit 0, 2.9 s	holds
+2026-12-30T13:42:45Z	span-precondition	run	e01321e	62a6fa804f7538ae	exit 0, 2.8 s	holds
+2026-12-30T13:42:48Z	span-postcondition	run	e01321e	62a6fa804f7538ae	exit 0, 2.7 s	holds
+2026-12-30T13:42:50Z	span-invariant	run	e01321e	62a6fa804f7538ae	exit 0, 4.6 s	holds
+2026-12-30T13:42:55Z	span-liveness	run	e01321e	62a6fa804f7538ae	exit 0, 3 s	holds
+2026-12-30T13:42:58Z	span-system	run	e01321e	2223bb94cbee3766	exit 0, 4.6 s	holds

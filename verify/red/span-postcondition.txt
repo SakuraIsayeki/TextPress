@@ -1,0 +1,5 @@
+FAIL seeded defect: use whole closing delimiter instead of its character set
+Failed TextPress.Tests.SpanTemplateTests.PostconditionsPreserveLegacyEscapesAndBoundaries [6 ms]
+Assert.Equal() Failure: Strings differ
+Expected: "*{a*b}* World"
+Actual:   "Star World"

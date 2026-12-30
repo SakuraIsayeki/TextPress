@@ -1,19 +1,19 @@
-﻿// See https://aka.ms/new-console-template for more information
-
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Environments;
 using BenchmarkDotNet.Jobs;
-using BenchmarkDotNet.Reports;
 using BenchmarkDotNet.Running;
-using TextPress.Benchmarks;
+using Perfolizer.Horology;
 
+var job = Job.Default
+	.WithRuntime(CoreRuntime.Core10_0)
+	.WithGcServer(false)
+	.WithWarmupCount(5)
+	.WithIterationCount(12)
+	.WithIterationTime(TimeInterval.FromMilliseconds(200));
 
-Summary? summary = BenchmarkRunner.Run<StringTemplateBenchmarks>(DefaultConfig.Instance
-#if !LATEST_RUNTIME_ONLY
-	.AddJob(Job.Default.WithRuntime(CoreRuntime.Core60))
-#endif
-#if NET7_0_OR_GREATER
-	.AddJob(Job.Default.WithRuntime(CoreRuntime.CreateForNewVersion("net7.0", ".NET 7.0 (Workstation GC)")).AsBaseline())
-	.AddJob(Job.Default.WithRuntime(CoreRuntime.CreateForNewVersion("net7.0", ".NET 7.0 (Server GC)")).WithGcServer(true))
-#endif
-);
+var results = BenchmarkSwitcher.FromAssembly(typeof(Program).Assembly)
+	.Run(args, DefaultConfig.Instance.AddJob(job)).ToArray();
+
+return results.Length > 0 && results.All(summary =>
+	!summary.HasCriticalValidationErrors && summary.Reports.Length > 0 &&
+	summary.Reports.All(report => report.Success)) ? 0 : 1;

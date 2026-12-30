@@ -21,6 +21,7 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Compile Include="..\TextPress.Benchmarks\SpanTemplate.cs" Link="SpanTemplate.cs" />
       <ProjectReference Include="..\TextPress\TextPress.csproj" />
     </ItemGroup>
 

@@ -1,0 +1,5 @@
+FAIL seeded defect: skip the character following a matched token
+Failed TextPress.Tests.StringTemplateTests.FillConsumesMatchesOnceInOrder(model: "{missing}{a}{missing}", expected: "{missing}A{mi
+Assert.Equal() Failure: Strings differ
+Expected: "{missing}A{missing}"
+Actual:   "{missing}{a}{missing}"

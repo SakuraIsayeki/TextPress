@@ -1,0 +1,5 @@
+FAIL seeded defect: give up at the first empty token
+Failed TextPress.Tests.StringTemplateTests.FillRecoversAfterMalformedTokens [8 ms]
+Assert.Equal() Failure: Strings differ
+Expected: ···"{}{}{}{}{}{}{}{}{}{}OK{{{{{{{{{{{{{{{{{{{"···
+Actual:   ···"{}{}{}{}{}{}{}{}{}{}{a}{{{{{{{{{{{{{{{{{{"···

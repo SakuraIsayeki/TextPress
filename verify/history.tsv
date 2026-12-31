@@ -1,0 +1,18 @@
+ts	id	event	commit	hash	note	result
+2026-12-31T17:03:25Z	waived-textpress-benchmarks-program-cs	waive	55c9422		BenchmarkDotNet setup and timing driver. No product matching behavior. Exercise discovery, invalid filters and actual runs separately.	waived
+2026-12-31T17:03:25Z	waived-textpress-benchmarks-stringtemplatebenchmarks-cs	waive	55c9422		BenchmarkDotNet setup and timing driver. No product matching behavior. Exercise discovery, invalid filters and actual runs separately.	waived
+2026-12-31T17:03:26Z	waived-verify-nativeaot-program-cs	waive	55c9422		This is the native assertion harness itself. Its matcher calls are covered by the rendering tests and verified in a published executable.	waived
+2026-12-31T17:04:22Z	matcher-state	add	55c9422	85ee4020e0cc2156	Each call observes the supplied values and reuses input when no key resolves.	unchecked
+2026-12-31T17:04:22Z	matcher-transition	add	55c9422	85ee4020e0cc2156	Adjacent tokens are visited in order with missing and empty entries preserved correctly.	unchecked
+2026-12-31T17:04:22Z	matcher-precondition	add	55c9422	1f6f2cf570398d43	Reject malformed delimiters and escape configuration at construction.	unchecked
+2026-12-31T17:04:23Z	matcher-postcondition	add	55c9422	1f6f2cf570398d43	Literal closing delimiter characters bound candidate names, including overlapping openers.	unchecked
+2026-12-31T17:04:23Z	matcher-invariant	add	55c9422	85ee4020e0cc2156	Use the supplied comparer and insert replacement text literally.	unchecked
+2026-12-31T17:04:23Z	matcher-liveness	add	55c9422	85ee4020e0cc2156	On finite malformed samples the scanner reaches a later valid substitution and terminates.	unchecked
+2026-12-31T17:04:24Z	matcher-system	add	55c9422	9223c7eef7f6a85d	Factory templates retain the configured delimiters when reused.	unchecked
+2026-12-31T17:04:24Z	matcher-state	run	55c9422	85ee4020e0cc2156	exit 0, 2.4 s	holds
+2026-12-31T17:04:26Z	matcher-transition	run	55c9422	85ee4020e0cc2156	exit 0, 2.6 s	holds
+2026-12-31T17:04:29Z	matcher-precondition	run	55c9422	1f6f2cf570398d43	exit 0, 2.5 s	holds
+2026-12-31T17:04:31Z	matcher-postcondition	run	55c9422	1f6f2cf570398d43	exit 0, 2.8 s	holds
+2026-12-31T17:04:34Z	matcher-invariant	run	55c9422	85ee4020e0cc2156	exit 0, 2.3 s	holds
+2026-12-31T17:04:36Z	matcher-liveness	run	55c9422	85ee4020e0cc2156	exit 0, 2.2 s	holds
+2026-12-31T17:04:39Z	matcher-system	run	55c9422	9223c7eef7f6a85d	exit 0, 2.3 s	holds

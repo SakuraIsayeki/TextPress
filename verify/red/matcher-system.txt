@@ -1,0 +1,5 @@
+FAIL seeded defect: discard the named template options
+Failed TextPress.Tests.StringTemplateFactoryTests.NamedTemplatesKeepTheirOriginalMatchingRules [4 ms]
+Assert.Equal() Failure: Strings differ
+Expected: "Ada {name}"
+Actual:   "[[name]] Ada"

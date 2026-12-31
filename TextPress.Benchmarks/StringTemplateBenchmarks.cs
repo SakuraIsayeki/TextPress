@@ -1,40 +1,71 @@
-﻿using System.Collections.Immutable;
-using System.Text.RegularExpressions;
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Jobs;
-using TextPress;
-
-// Disable CA1822 as benchmark methods cannot be static.
-#pragma warning disable CA1822 
-
 
 namespace TextPress.Benchmarks;
 
-[MemoryDiagnoser, GcServer(true)]
+[MemoryDiagnoser]
 public class StringTemplateBenchmarks
 {
-	private static readonly Dictionary<string, string> _values = new() { { "name", "World" } };
+	public enum Scenario
+	{
+		Single, Multiple, Adjacent, Missing, Plain, Double, Prefix, Suffix, Custom, Long, Sparse, Malformed
+	}
 
-	private static readonly StringTemplateFactory _factory = new();
-	
+	[ParamsAllValues]
+	public Scenario Input { get; set; }
+
+	private readonly Dictionary<string, string> _values = new()
+	{
+		["name"] = "World",
+		["age"] = "42"
+	};
+
+	private string _model = null!;
+	private StringTemplate _template = null!;
+
 	[GlobalSetup]
 	public void Setup()
 	{
-		// Pre-initialize all templates.
-		_factory.GetTemplate("");
-		_factory.GetTemplate("");
-		_factory.GetTemplate("custom", new()
+		var defaults = StringTemplateFactory.DefaultOptions;
+		(_model, StringTemplateOptions options) = Input switch
 		{
-			StartDelimiter = "${",
-			EndDelimiter = "}*",
-			EscapeCharacter = '!',
-			EscapingStyle = VariableEscapingStyle.StartingCharacter,
-			RegexOptions = RegexOptions.Compiled
-		});
-	}
-	
-	[Benchmark] public string FillSimpleTemplate() => StringTemplate.Default.Fill("Hello, {name}!", _values);
-	[Benchmark] public string FillSimpleFactoryTemplate() => _factory.GetTemplate("").Fill("Hello, {name}!", _values);
-	[Benchmark] public string FillCustomTemplate() => _factory.GetTemplate("custom").Fill("Hello, ${name}*!", _values);
+			Scenario.Single => ("Hello, {name}!", defaults),
+			Scenario.Multiple => ("Hello, {name}! You are {age} years old.", defaults),
+			Scenario.Adjacent => ("{name}{name}{age}{name}", defaults),
+			Scenario.Missing => ("Hello, {missing}!", defaults),
+			Scenario.Plain => ("Hello, World!", defaults),
+			Scenario.Double => ("Hello, {{name}} and {name}!", defaults with
+			{
+				EscapingStyle = VariableEscapingStyle.DoubleDelimiters
+			}),
+			Scenario.Prefix => ("Hello, ${name} and {name}!", defaults with
+			{
+				EscapingStyle = VariableEscapingStyle.StartingCharacter, EscapeCharacter = '$'
+			}),
+			Scenario.Suffix => ("Hello, {name}$ and {name}!", defaults with
+			{
+				EscapingStyle = VariableEscapingStyle.EndingCharacter, EscapeCharacter = '$'
+			}),
+			Scenario.Custom => ("Hello, !${name}* and ${name}*!", defaults with
+			{
+				StartDelimiter = "${", EndDelimiter = "}*",
+				EscapingStyle = VariableEscapingStyle.StartingCharacter, EscapeCharacter = '!'
+			}),
+			Scenario.Long => (string.Concat(Enumerable.Repeat("{name} ({age}) {missing}\n", 128)), defaults),
+			Scenario.Sparse => ("{name}" + new string('x', 8192) + "{age}", defaults),
+			Scenario.Malformed => ("{}" + new string('{', 512), defaults),
+			_ => throw new ArgumentOutOfRangeException(nameof(Input))
+		};
 
+		_template = new(options);
+	}
+
+	[Benchmark]
+	public string Fill() => _template.Fill(_model, _values);
+}
+
+[MemoryDiagnoser]
+public class ConstructionBenchmarks
+{
+	[Benchmark]
+	public StringTemplate Create() => new(StringTemplateFactory.DefaultOptions);
 }

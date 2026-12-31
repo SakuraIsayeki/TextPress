@@ -1,5 +1,3 @@
-﻿using System.Text.RegularExpressions;
-
 namespace TextPress;
 
 /// <summary>
@@ -20,11 +18,7 @@ public class StringTemplateFactory
 	/// Default options applied to all <see cref="StringTemplate"/> instances created by this factory,
 	/// when no options are explicitly provided.
 	/// </summary>
-	public static StringTemplateOptions DefaultOptions { get; } = new()
-	{
-		EscapingStyle = VariableEscapingStyle.None,
-		RegexOptions = RegexOptions.Compiled
-	};
+	public static StringTemplateOptions DefaultOptions { get; } = new();
 	
 	/// <summary>
 	/// Default constructor

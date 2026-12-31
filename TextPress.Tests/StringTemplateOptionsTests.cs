@@ -100,22 +100,23 @@ public class StringTemplateOptionsTests
 
 	[Theory]
 	[InlineData(VariableEscapingStyle.StartingCharacter, "${name} {name} ${{name}}", "${name} World ${World}")]
-	[InlineData(VariableEscapingStyle.EndingCharacter, "{name}$ {name} {name}$", "{name}$ World {name}$")]
+	[InlineData(VariableEscapingStyle.EndingCharacter, "{name}$ {name} {{name}$} {name}$", "{name}$ World {{name}$} {name}$")]
 	public void FillChecksEscapesOnOriginalText(VariableEscapingStyle style, string model, string expected)
 	{
 		var template = new StringTemplate(new() { EscapingStyle = style, EscapeCharacter = '$' });
-		Assert.Equal(expected, template.Fill(model, new Dictionary<string, string> { ["name"] = "World" }));
+		Assert.Equal(expected, template.Fill(model, new Dictionary<string, string> { ["name"] = "World", ["{name"] = "Brace" }));
 	}
 
 	[Fact]
 	public void InvalidSettingsAreRejectedAtConstruction()
 	{
-		Assert.Throws<ArgumentOutOfRangeException>(() => new StringTemplate(default));
-		Assert.Throws<ArgumentOutOfRangeException>(() => new StringTemplate(new() { EndDelimiter = " " }));
-		Assert.Throws<ArgumentOutOfRangeException>(() => new StringTemplate(new() { EscapingStyle = (VariableEscapingStyle)255 }));
-		Assert.Throws<ArgumentOutOfRangeException>(() => new StringTemplate(new()
+		Assert.Throws<ArgumentOutOfRangeException>("StartDelimiter", () => new StringTemplate(default));
+		Assert.Throws<ArgumentOutOfRangeException>("EndDelimiter", () => new StringTemplate(new() { EndDelimiter = " " }));
+		Assert.Throws<ArgumentOutOfRangeException>("EscapingStyle", () => new StringTemplate(new() { EscapingStyle = (VariableEscapingStyle)255 }));
+		var error = Assert.Throws<ArgumentOutOfRangeException>("EscapeCharacter", () => new StringTemplate(new()
 		{
 			EscapingStyle = VariableEscapingStyle.EndingCharacter, EscapeCharacter = '\n'
 		}));
+		Assert.Contains("non-control", error.Message);
 	}
 }

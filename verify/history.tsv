@@ -16,3 +16,32 @@ ts	id	event	commit	hash	note	result
 2026-12-31T17:04:34Z	matcher-invariant	run	55c9422	85ee4020e0cc2156	exit 0, 2.3 s	holds
 2026-12-31T17:04:36Z	matcher-liveness	run	55c9422	85ee4020e0cc2156	exit 0, 2.2 s	holds
 2026-12-31T17:04:39Z	matcher-system	run	55c9422	9223c7eef7f6a85d	exit 0, 2.3 s	holds
+2026-12-31T17:07:34Z	waived-textpress-textpress-csproj	waive	aadfb93		SDK analyzer and package metadata only. Validate the built package contents and a native consumer directly.	waived
+2026-12-31T17:10:06Z	matcher-state	run	aadfb93	17929847126fdca5	exit 0, 2.1 s	holds
+2026-12-31T17:10:08Z	matcher-transition	run	aadfb93	17929847126fdca5	exit 0, 2.2 s	holds
+2026-12-31T17:10:10Z	matcher-precondition	run	aadfb93	268be2b0040f0243	exit 0, 2.2 s	holds
+2026-12-31T17:10:12Z	matcher-postcondition	run	aadfb93	268be2b0040f0243	exit 0, 2.1 s	holds
+2026-12-31T17:10:14Z	matcher-invariant	run	aadfb93	17929847126fdca5	exit 0, 2.1 s	holds
+2026-12-31T17:10:16Z	matcher-liveness	run	aadfb93	17929847126fdca5	exit 0, 2.1 s	holds
+2026-12-31T17:10:18Z	matcher-system	run	aadfb93	a58973c02be3fd16	exit 0, 2.1 s	holds
+2026-12-31T17:10:21Z	matcher-state	sync	aadfb93	17929847126fdca5	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:10:21Z	matcher-transition	sync	aadfb93	17929847126fdca5	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:10:21Z	matcher-precondition	sync	aadfb93	268be2b0040f0243	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:10:22Z	matcher-postcondition	sync	aadfb93	268be2b0040f0243	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:10:22Z	matcher-invariant	sync	aadfb93	17929847126fdca5	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:10:23Z	matcher-liveness	sync	aadfb93	17929847126fdca5	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:10:23Z	matcher-system	sync	aadfb93	a58973c02be3fd16	Reviewed constructor error wording and parameter assertions. The rendering code is unchanged. Rechecked the seeded fault and production test.	holds
+2026-12-31T17:15:28Z	matcher-state	run	aadfb93	aecd5bedb1695806	exit 0, 2.1 s	holds
+2026-12-31T17:15:30Z	matcher-transition	run	aadfb93	aecd5bedb1695806	exit 0, 2.1 s	holds
+2026-12-31T17:15:33Z	matcher-precondition	run	aadfb93	b7c2df2e3cb6dfd3	exit 0, 2.1 s	holds
+2026-12-31T17:15:35Z	matcher-postcondition	run	aadfb93	b7c2df2e3cb6dfd3	exit 0, 2.1 s	holds
+2026-12-31T17:15:37Z	matcher-invariant	run	aadfb93	aecd5bedb1695806	exit 0, 2 s	holds
+2026-12-31T17:15:39Z	matcher-liveness	run	aadfb93	aecd5bedb1695806	exit 0, 2.2 s	holds
+2026-12-31T17:15:41Z	matcher-system	run	aadfb93	e7874e4f0f6203f2	exit 0, 1.9 s	holds
+2026-12-31T17:15:43Z	matcher-state	sync	aadfb93	aecd5bedb1695806	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds
+2026-12-31T17:15:43Z	matcher-transition	sync	aadfb93	aecd5bedb1695806	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds
+2026-12-31T17:15:44Z	matcher-precondition	sync	aadfb93	b7c2df2e3cb6dfd3	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds
+2026-12-31T17:15:44Z	matcher-postcondition	sync	aadfb93	b7c2df2e3cb6dfd3	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds
+2026-12-31T17:15:44Z	matcher-invariant	sync	aadfb93	aecd5bedb1695806	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds
+2026-12-31T17:15:45Z	matcher-liveness	sync	aadfb93	aecd5bedb1695806	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds
+2026-12-31T17:15:45Z	matcher-system	sync	aadfb93	e7874e4f0f6203f2	Verified the escape guidance against both names in the dictionary. Rechecked tests and seeded defects with no change to rendering.	holds

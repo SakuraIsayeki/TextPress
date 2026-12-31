@@ -1,5 +1,5 @@
 FAIL seeded defect: copy unchanged input
-Failed TextPress.Tests.StringTemplateTests.FillReadsCurrentValuesWithoutRetainingState [7 ms]
+Failed TextPress.Tests.StringTemplateTests.FillReadsCurrentValuesWithoutRetainingState [3 ms]
 Assert.Same() Failure: Values are not the same instance
 Expected: "{a} {a}"
 Actual:   "{a} {a}"

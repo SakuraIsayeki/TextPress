@@ -49,7 +49,7 @@ With the default braces and the dictionary above, escape markers remain in the r
 Two existing boundary rules matter when choosing delimiters and keys.
 
 - A name cannot contain any character from the closing delimiter. With `}*` as the closer, a name containing an isolated `*` cannot match.
-- A doubled opener contributes to the key. If a dictionary contains the unusual key `{name` with value `X`, `{{name}}` renders as `X}`. Use a prefix or suffix escape if keys can start with the opening delimiter.
+- A doubled opener contributes to the key. If a dictionary contains the unusual key `{name` with value `X`, `{{name}}` renders as `X}`. A prefix skips only the first opener, so `!{{name}}` can still render as `!{Ada}`. To protect both openers, use `EndingCharacter` and place the marker immediately after the first closer, as in `{{name}!}`.
 
 ## Verify and measure
 

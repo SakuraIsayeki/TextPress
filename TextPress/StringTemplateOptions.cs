@@ -58,13 +58,14 @@ public enum VariableEscapingStyle : byte
 	
 	/// <summary>
 	/// Doubled delimiters keep <c>{{name}}</c> literal unless the dictionary contains
-	/// the key <c>{name</c>. Use a character escape when names may begin with an opener.
+	/// the key <c>{name</c>. To escape both openers, use <see cref="EndingCharacter"/>
+	/// with the escape character immediately after the first closing delimiter.
 	/// </summary>
 	DoubleDelimiters,
 	
 	/// <summary>
-	/// Escaping is performed by appending an escape character to the start of a variable.
-	/// (e.g: <c>${variableName}</c>)
+	/// A prefix skips only the opening delimiter that immediately follows it.
+	/// With <c>$</c> as the prefix, <c>${{name}}</c> can still match the inner <c>{name}</c>.
 	/// </summary>
 	StartingCharacter,
 	

@@ -13,9 +13,9 @@ public class StringTemplate
 	public StringTemplate(StringTemplateOptions options)
 	{
 		if (string.IsNullOrWhiteSpace(options.StartDelimiter))
-			throw new ArgumentOutOfRangeException(nameof(options.StartDelimiter));
+			throw new ArgumentOutOfRangeException(nameof(options.StartDelimiter), "The opening delimiter must contain a non-whitespace character.");
 		if (string.IsNullOrWhiteSpace(options.EndDelimiter))
-			throw new ArgumentOutOfRangeException(nameof(options.EndDelimiter));
+			throw new ArgumentOutOfRangeException(nameof(options.EndDelimiter), "The closing delimiter must contain a non-whitespace character.");
 
 		switch (options.EscapingStyle)
 		{
@@ -23,10 +23,12 @@ public class StringTemplate
 				break;
 			case VariableEscapingStyle.StartingCharacter or VariableEscapingStyle.EndingCharacter:
 				if (options.EscapeCharacter is not char escape || char.IsControl(escape))
-					throw new ArgumentOutOfRangeException(nameof(options.EscapeCharacter));
+					throw new ArgumentOutOfRangeException(nameof(options.EscapeCharacter),
+						"Prefix and suffix escaping require a non-control escape character.");
 				break;
 			default:
-				throw new ArgumentOutOfRangeException(nameof(options.EscapingStyle));
+				throw new ArgumentOutOfRangeException(nameof(options.EscapingStyle), options.EscapingStyle,
+					"Choose a defined VariableEscapingStyle value.");
 		}
 
 		Options = options;

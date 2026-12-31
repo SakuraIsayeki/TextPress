@@ -1,0 +1,5 @@
+FAIL seeded defect: accept partial closing characters inside a name
+Failed TextPress.Tests.StringTemplateOptionsTests.FillPreservesDelimiterBoundaries(open: "aa", close: "ab", model: "aaaxab", expec
+Assert.Equal() Failure: Strings differ
+Expected: "aX"
+Actual:   "aaaxab"

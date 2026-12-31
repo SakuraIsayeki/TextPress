@@ -1,5 +1,3 @@
-﻿using System.Text.RegularExpressions;
-
 namespace TextPress;
 
 /// <summary>
@@ -35,18 +33,17 @@ public record struct StringTemplateOptions
 	/// <example>
 	///		<para>
 	///		- If <see cref="EscapingStyle"/> is set to <see cref="VariableEscapingStyle.StartingCharacter"/>,
-	///		  the escape the escape character is <c>$</c>, for an escaped template variable like <c>${something}</c>.
+	///		  the escape character is <c>$</c>, for an escaped template variable like <c>${something}</c>.
 	///		</para>
 	///
 	///		<para>
 	///		- If <see cref="EscapingStyle"/> is set to <see cref="VariableEscapingStyle.EndingCharacter"/>,
-	///		  the escape the escape character is <c>$</c>, for an escaped template variable like <c>{something}$</c>.
+	///		  the escape character is <c>$</c>, for an escaped template variable like <c>{something}$</c>.
 	///		</para>
 	/// </example>
 	public char? EscapeCharacter { get; init; } = null;
 	
 	public VariableEscapingStyle EscapingStyle { get; init; } = VariableEscapingStyle.None;
-	public RegexOptions RegexOptions { get; init; } = RegexOptions.None;
 }
 
 /// <summary>
@@ -60,14 +57,15 @@ public enum VariableEscapingStyle : byte
 	None,
 	
 	/// <summary>
-	/// Escaping is performed by doubling variable delimiters.
-	/// (e.g: <c>{{variableName}}</c>)
+	/// Doubled delimiters keep <c>{{name}}</c> literal unless the dictionary contains
+	/// the key <c>{name</c>. To escape both openers, use <see cref="EndingCharacter"/>
+	/// with the escape character immediately after the first closing delimiter.
 	/// </summary>
 	DoubleDelimiters,
 	
 	/// <summary>
-	/// Escaping is performed by appending an escape character to the start of a variable.
-	/// (e.g: <c>${variableName}</c>)
+	/// A prefix skips only the opening delimiter that immediately follows it.
+	/// With <c>$</c> as the prefix, <c>${{name}}</c> can still match the inner <c>{name}</c>.
 	/// </summary>
 	StartingCharacter,
 	

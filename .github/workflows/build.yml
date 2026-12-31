@@ -43,3 +43,9 @@ jobs:
 
       - name: Test
         run: dotnet test --no-build --verbosity normal
+
+      - name: Publish and run Native AOT smoke test
+        if: runner.os == 'Linux'
+        run: |
+          dotnet publish verify/NativeAot -c Release -r linux-x64 -o artifacts/native
+          ./artifacts/native/NativeAot

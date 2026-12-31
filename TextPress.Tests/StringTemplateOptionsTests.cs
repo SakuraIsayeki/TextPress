@@ -15,7 +15,7 @@ public class StringTemplateOptionsTests
 	}
 	
 	[Fact]
-	public void TestDoubleEscapedTemplateRegex()
+	public void TestDoubleEscapedTemplate()
 	{
 		const string template = "Hello, {name}! Hello {{name}}!";
 		const string expected = "Hello, world! Hello {{name}}!";
@@ -25,7 +25,7 @@ public class StringTemplateOptionsTests
 	}
 	
 	[Fact]
-	public void TestStartEscapedTemplateRegex()
+	public void TestStartEscapedTemplate()
 	{
 		const string template = "Hello, {name}! Hello ${name}!";
 		const string expected = "Hello, world! Hello ${name}!";
@@ -42,7 +42,7 @@ public class StringTemplateOptionsTests
 	}
 	
 	[Fact]
-	public void TestEndEscapedTemplateRegex()
+	public void TestEndEscapedTemplate()
 	{
 		const string template = "Hello, {name}! Hello {name}$!";
 		const string expected = "Hello, world! Hello {name}$!";
@@ -59,7 +59,7 @@ public class StringTemplateOptionsTests
 	}
 	
 	[Fact]
-	public void TestMulticharDelimitersTemplateRegex()
+	public void TestMulticharDelimitersTemplate()
 	{
 		const string template = "Hello, *{name}*! Hello {name}!";
 		const string expected = "Hello, world! Hello {name}!";
@@ -75,5 +75,48 @@ public class StringTemplateOptionsTests
 		Assert.Equal("*{", templateEngine.Options.StartDelimiter);
 		Assert.Equal("}*", templateEngine.Options.EndDelimiter);
 		Assert.Equal(expected, templateEngine.Fill(template, new Dictionary<string, string> { { "name", "world" } }));
+	}
+
+	[Theory]
+	[InlineData("*{", "}*", "*{a*b}* *{name}*", "*{a*b}* World")]
+	[InlineData("aa", "ab", "aaaxab", "aX")]
+	[InlineData("[[", "]]", "[[name]][[x]]", "WorldX")]
+	[InlineData("(", "-", "(name-", "World")]
+	[InlineData("|", "|", "|x||name|", "XWorld")]
+	public void FillPreservesDelimiterBoundaries(string open, string close, string model, string expected)
+	{
+		var template = new StringTemplate(new() { StartDelimiter = open, EndDelimiter = close });
+		var values = new Dictionary<string, string> { ["x"] = "X", ["name"] = "World", ["a*b"] = "Star" };
+		Assert.Equal(expected, template.Fill(model, values));
+	}
+
+	[Fact]
+	public void DoubleDelimitersPreserveNamesBeginningWithAnOpener()
+	{
+		var template = new StringTemplate(new() { EscapingStyle = VariableEscapingStyle.DoubleDelimiters });
+		var values = new Dictionary<string, string> { ["name"] = "World", ["{name"] = "Brace" };
+		Assert.Equal("Brace} World", template.Fill("{{name}} {name}", values));
+	}
+
+	[Theory]
+	[InlineData(VariableEscapingStyle.StartingCharacter, "${name} {name} ${{name}}", "${name} World ${World}")]
+	[InlineData(VariableEscapingStyle.EndingCharacter, "{name}$ {name} {{name}$} {name}$", "{name}$ World {{name}$} {name}$")]
+	public void FillChecksEscapesOnOriginalText(VariableEscapingStyle style, string model, string expected)
+	{
+		var template = new StringTemplate(new() { EscapingStyle = style, EscapeCharacter = '$' });
+		Assert.Equal(expected, template.Fill(model, new Dictionary<string, string> { ["name"] = "World", ["{name"] = "Brace" }));
+	}
+
+	[Fact]
+	public void InvalidSettingsAreRejectedAtConstruction()
+	{
+		Assert.Throws<ArgumentOutOfRangeException>("StartDelimiter", () => new StringTemplate(default));
+		Assert.Throws<ArgumentOutOfRangeException>("EndDelimiter", () => new StringTemplate(new() { EndDelimiter = " " }));
+		Assert.Throws<ArgumentOutOfRangeException>("EscapingStyle", () => new StringTemplate(new() { EscapingStyle = (VariableEscapingStyle)255 }));
+		var error = Assert.Throws<ArgumentOutOfRangeException>("EscapeCharacter", () => new StringTemplate(new()
+		{
+			EscapingStyle = VariableEscapingStyle.EndingCharacter, EscapeCharacter = '\n'
+		}));
+		Assert.Contains("non-control", error.Message);
 	}
 }

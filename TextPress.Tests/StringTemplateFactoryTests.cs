@@ -1,4 +1,4 @@
-﻿using Xunit;
+using Xunit;
 
 namespace TextPress.Tests;
 
@@ -31,5 +31,18 @@ public class StringTemplateFactoryTests
 		StringTemplate template2 = factory.GetTemplate("something else");
 
 		Assert.NotSame(template, template2);
+	}
+
+	[Fact]
+	public void NamedTemplatesKeepTheirOriginalMatchingRules()
+	{
+		var factory = new StringTemplateFactory();
+		var values = new Dictionary<string, string> { ["name"] = "Ada" };
+		var template = factory.GetTemplate("brackets", new() { StartDelimiter = "[[", EndDelimiter = "]]" });
+
+		Assert.Same(template, factory.GetTemplate("brackets", new StringTemplateOptions()));
+		Assert.Equal("Ada {name}", factory.GetTemplate("brackets").Fill("[[name]] {name}", values));
+		Assert.Equal("[[name]] Ada", factory.GetTemplate(null).Fill("[[name]] {name}", values));
+		Assert.Equal(StringTemplate.Default.Options, StringTemplateFactory.DefaultOptions);
 	}
 }

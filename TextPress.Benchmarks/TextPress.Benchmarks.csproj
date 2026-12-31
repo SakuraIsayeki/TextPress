@@ -2,7 +2,6 @@
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
-        <Configurations>LatestOnly;All</Configurations>
         <Platforms>AnyCPU</Platforms>
         <IsPackable>false</IsPackable>
         <GenerateSBOM>false</GenerateSBOM>
@@ -10,10 +9,6 @@
 
     <PropertyGroup>
       <Optimize>true</Optimize>
-    </PropertyGroup>
-
-    <PropertyGroup Condition=" '$(Configuration)' == 'LatestOnly' ">
-      <DefineConstants>TRACE LATEST_RUNTIME_ONLY</DefineConstants>
     </PropertyGroup>
 
     <ItemGroup>

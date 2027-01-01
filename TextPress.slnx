@@ -6,6 +6,9 @@
     <File Path="LICENSE" />
     <File Path="version.json" />
   </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/Receipt/Receipt.csproj" />
+  </Folder>
   <Project Path="TextPress.Benchmarks/TextPress.Benchmarks.csproj" />
   <Project Path="TextPress.Tests/TextPress.Tests.csproj" />
   <Project Path="TextPress/TextPress.csproj" />

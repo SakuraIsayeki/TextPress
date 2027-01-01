@@ -1,0 +1,1 @@
+Thanks, {customer}! We received {total} for order #{order}.

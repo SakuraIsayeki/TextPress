@@ -1,0 +1,7 @@
+Hi {customer},
+
+Thanks for order #{order}!
+
+{items}
+
+You paid {total}.

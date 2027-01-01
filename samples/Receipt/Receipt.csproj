@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <GenerateSBOM>false</GenerateSBOM>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../TextPress/TextPress.csproj" />
+    <None Update="Templates/*.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

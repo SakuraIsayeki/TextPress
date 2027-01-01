@@ -4,7 +4,12 @@
     <File Path="Directory.Build.props" />
     <File Path="dotnet-tools.json" />
     <File Path="LICENSE" />
+    <File Path="README.md" />
     <File Path="version.json" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs/integration.md" />
+    <File Path="docs/template-syntax.md" />
   </Folder>
   <Folder Name="/samples/">
     <Project Path="samples/Receipt/Receipt.csproj" />

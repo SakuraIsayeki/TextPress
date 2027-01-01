@@ -1,0 +1,4 @@
+FAIL seeded defect: accept a blank closing delimiter
+Failed TextPress.Tests.StringTemplateOptionsTests.InvalidSettingsAreRejectedAtConstruction [3 ms]
+Assert.Throws() Failure: No exception was thrown
+Expected: typeof(System.ArgumentOutOfRangeException)

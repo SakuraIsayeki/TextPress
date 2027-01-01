@@ -1,0 +1,5 @@
+FAIL seeded defect: expand a placeholder in a replacement
+Failed TextPress.Tests.StringTemplateTests.FillRespectsComparersAndLeavesInsertedValuesLiteral [5 ms]
+Assert.Equal() Failure: Strings differ
+Expected: "{B} $1line expanded"
+Actual:   "expanded $1line expanded"

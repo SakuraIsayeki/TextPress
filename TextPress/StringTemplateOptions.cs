@@ -1,79 +1,62 @@
-﻿using System.Text.RegularExpressions;
-
 namespace TextPress;
 
-/// <summary>
-/// Provides configuration for a <see cref="StringTemplate"/> instance.
-/// </summary>
+/// <summary>Configures how a <see cref="StringTemplate"/> recognizes placeholders.</summary>
+/// <remarks>
+/// Use <c>new StringTemplateOptions()</c> to initialize the delimiters. The zero-initialized
+/// <c>default(StringTemplateOptions)</c> has null delimiters and fails validation when the renderer is created.
+/// Delimiter matching is ordinal and case-sensitive. Use the dictionary's comparer to control name matching.
+/// </remarks>
 public record struct StringTemplateOptions
 {
+	/// <summary>Initializes brace delimiters with no escaping.</summary>
 	public StringTemplateOptions() { }
 
-	/// <summary>
-	/// Defines the start delimiter for a template variable.
-	/// </summary>
-	/// <example>
-	///	For a template variable like <c>{something}</c>, the start delimiter is <c>{</c>.
-	/// </example>
+	/// <summary>Gets or initializes the literal opening delimiter. Defaults to <c>{</c>.</summary>
+	/// <remarks>Both delimiters must contain at least one non-whitespace character.</remarks>
 	public string StartDelimiter { get; init; } = "{";
-	
-	/// <summary>
-	/// Defines the end delimiter for a template variable.
-	/// </summary>
-	/// <example>
-	///	For a template variable like <c>{something}</c>, the end delimiter is <c>}</c>.
-	/// </example>
+
+	/// <summary>Gets or initializes the literal closing delimiter. Defaults to <c>}</c>.</summary>
+	/// <remarks>
+	/// Names cannot contain any character from the closing delimiter. For example, with <c>}*</c>
+	/// as the delimiter, neither <c>}</c> nor <c>*</c> can appear in the name.
+	/// </remarks>
 	public string EndDelimiter { get; init; } = "}";
 
-	/// <summary>
-	/// Defines the escape character for a template variable.
-	/// </summary>
+	/// <summary>Gets or initializes the prefix or suffix character. Defaults to null.</summary>
 	/// <remarks>
-	///	The use and position of the escape character is dependent whether the <see cref="EscapingStyle"/> is set to 
-	/// <see cref="VariableEscapingStyle.StartingCharacter"/> or <see cref="VariableEscapingStyle.EndingCharacter"/>.
+	/// Set a non-control character for <see cref="VariableEscapingStyle.StartingCharacter"/> or
+	/// <see cref="VariableEscapingStyle.EndingCharacter"/>. The other styles ignore this setting.
 	/// </remarks>
-	/// <example>
-	///		<para>
-	///		- If <see cref="EscapingStyle"/> is set to <see cref="VariableEscapingStyle.StartingCharacter"/>,
-	///		  the escape the escape character is <c>$</c>, for an escaped template variable like <c>${something}</c>.
-	///		</para>
-	///
-	///		<para>
-	///		- If <see cref="EscapingStyle"/> is set to <see cref="VariableEscapingStyle.EndingCharacter"/>,
-	///		  the escape the escape character is <c>$</c>, for an escaped template variable like <c>{something}$</c>.
-	///		</para>
-	/// </example>
 	public char? EscapeCharacter { get; init; } = null;
-	
+
+	/// <summary>Gets or initializes the escaping rule. Defaults to <see cref="VariableEscapingStyle.None"/>.</summary>
 	public VariableEscapingStyle EscapingStyle { get; init; } = VariableEscapingStyle.None;
-	public RegexOptions RegexOptions { get; init; } = RegexOptions.None;
 }
 
 /// <summary>
-/// Defines escaping strategies used to properly parse Variables in a <see cref="StringTemplate"/> instance.
+/// Selects how <see cref="StringTemplate.Fill"/> recognizes literal placeholders. Escape markers remain in the output.
 /// </summary>
 public enum VariableEscapingStyle : byte
 {
-	/// <summary>
-	/// No escaping is performed.
-	/// </summary>
+	/// <summary>Recognize placeholders without checking for an escape character.</summary>
 	None,
-	
+
 	/// <summary>
-	/// Escaping is performed by doubling variable delimiters.
-	/// (e.g: <c>{{variableName}}</c>)
+	/// Doubled delimiters keep <c>{{name}}</c> literal unless the dictionary contains the key <c>{name</c>.
 	/// </summary>
+	/// <remarks>
+	/// To escape both openers, use <see cref="EndingCharacter"/> with the escape character
+	/// immediately after the first closing delimiter.
+	/// </remarks>
 	DoubleDelimiters,
-	
-	/// <summary>
-	/// Escaping is performed by appending an escape character to the start of a variable.
-	/// (e.g: <c>${variableName}</c>)
-	/// </summary>
+
+	/// <summary>Skip the opening delimiter immediately after <see cref="StringTemplateOptions.EscapeCharacter"/>.</summary>
+	/// <remarks>
+	/// With <c>$</c> as the prefix, <c>${name}</c> stays literal. In <c>${{name}}</c> the inner <c>{name}</c> can still match.
+	/// </remarks>
 	StartingCharacter,
-	
-	/// <summary>
-	/// Escaping is performed by appending an escape character to the end of a variable.
-	/// (e.g: <c>{variableName}$</c>)
-	/// </summary>
+
+	/// <summary>Skip a placeholder immediately followed by <see cref="StringTemplateOptions.EscapeCharacter"/>.</summary>
+	/// <remarks>With <c>$</c> as the suffix, both <c>{name}$</c> and <c>{{name}$}</c> stay literal.</remarks>
 	EndingCharacter
 }

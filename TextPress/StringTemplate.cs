@@ -2,14 +2,35 @@ using System.Runtime.CompilerServices;
 
 namespace TextPress;
 
-/// <summary>Substitutes named variables in text using literal, case-sensitive delimiters.</summary>
+/// <summary>
+/// Fills named placeholders in a template supplied at runtime using values from a string dictionary.
+/// </summary>
+/// <remarks>
+/// Use <see cref="Default"/> for <c>{name}</c> placeholders in text loaded from a file, setting or database.
+/// The instance holds the matching rules. Pass new text to <see cref="Fill"/> whenever the wording changes.
+/// Delimiters are literal and case-sensitive. The dictionary determines how names compare.
+/// </remarks>
+/// <example>
+/// <code>
+/// var values = new Dictionary&lt;string, string&gt; { ["name"] = "Ada" };
+/// string text = StringTemplate.Default.Fill("Hello, {name}!", values);
+/// // text is "Hello, Ada!"
+/// </code>
+/// </example>
 public class StringTemplate
 {
+	/// <summary>Gets a copy of the validated rules used for each call to <see cref="Fill"/>.</summary>
 	public StringTemplateOptions Options { get; }
 
+	/// <summary>Gets the shared renderer for <c>{name}</c> placeholders with no escaping.</summary>
 	public static StringTemplate Default { get; } = new(new());
 
-	/// <exception cref="ArgumentOutOfRangeException">A delimiter or escape setting is invalid.</exception>
+	/// <summary>Creates a reusable renderer with the supplied matching rules.</summary>
+	/// <param name="options">The delimiters and escaping settings to use.</param>
+	/// <exception cref="ArgumentOutOfRangeException">
+	/// A delimiter is null, empty or whitespace, the escaping style is invalid, or a required escape
+	/// character is missing or is a control character.
+	/// </exception>
 	public StringTemplate(StringTemplateOptions options)
 	{
 		if (string.IsNullOrWhiteSpace(options.StartDelimiter))
@@ -34,8 +55,18 @@ public class StringTemplate
 		Options = options;
 	}
 
-	/// <summary>Replaces known variables once, leaving unknown and escaped text untouched.</summary>
-	/// <remarks>Variable names are compared by <paramref name="values"/>. Inserted values are never rescanned.</remarks>
+	/// <summary>Replaces known placeholders in a single left-to-right pass over the model.</summary>
+	/// <param name="model">The input text. Each name is a dictionary key, even if it resembles a C# expression.</param>
+	/// <param name="values">Names without delimiters and their replacement strings. The dictionary controls case sensitivity.</param>
+	/// <returns>
+	/// The rendered text, with unknown and escaped placeholders left as written. If no key resolves,
+	/// returns the original <paramref name="model"/> instance.
+	/// </returns>
+	/// <remarks>
+	/// Names retain whitespace. Replacements are inserted literally, so a value containing <c>{other}</c>
+	/// or <c>$1</c> remains unchanged. Format and encode values for their destination before calling.
+	/// </remarks>
+	/// <exception cref="ArgumentNullException"><paramref name="model"/> or <paramref name="values"/> is null.</exception>
 	public string Fill(string model, IReadOnlyDictionary<string, string> values)
 	{
 		ArgumentNullException.ThrowIfNull(model);

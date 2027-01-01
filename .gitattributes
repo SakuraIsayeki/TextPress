@@ -1,5 +1,8 @@
 # Keep file hashes in the verification ledger stable across platforms.
 TextPress/*.cs text eol=lf
+TextPress/*.csproj text eol=lf
 TextPress.Tests/*.cs text eol=lf
+TextPress.Benchmarks/*.cs text eol=lf
+verify/NativeAot/*.cs text eol=lf
 # Waivers have empty trailing fields.
 verify/ledger.tsv whitespace=-blank-at-eol
